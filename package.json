@@ -1,0 +1,13 @@
+{
+  "name": "chess-app",
+  "version": "1.0.0",
+  "description": "Ajedrez web en tiempo real con Node, Express y Socket.io",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.0",
+    "socket.io": "^4.8.0"
+  }
+}

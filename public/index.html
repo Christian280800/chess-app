@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ajedrez en tiempo real</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <div class="sidebar">
+      <h1>♟ Ajedrez en tiempo real</h1>
+
+      <div class="section">
+        <label for="gameIdInput">ID de partida</label>
+        <input id="gameIdInput" type="text" placeholder="ej: partida-1" />
+        <small>Escribe un ID y compártelo con tu rival.</small>
+      </div>
+
+      <div class="section">
+        <label for="timeSelect">Tiempo por jugador (minutos)</label>
+        <select id="timeSelect">
+          <option value="1">1 + 0 (bullet)</option>
+          <option value="3" selected>3 + 0 (blitz)</option>
+          <option value="5">5 + 0 (blitz)</option>
+          <option value="10">10 + 0 (rápidas)</option>
+          <option value="custom">Personalizado…</option>
+        </select>
+        <input
+          id="customMinutesInput"
+          type="number"
+          min="1"
+          value="5"
+          class="hidden"
+          placeholder="Minutos"
+        />
+      </div>
+
+      <button id="joinBtn">Crear / Unirse a partida</button>
+
+      <div id="status" class="status">Ingresa un ID de partida.</div>
+
+      <div class="clocks">
+        <div class="clock white">
+          <span class="label">Blancas</span>
+          <span id="whiteClock" class="time">00:00</span>
+        </div>
+        <div class="clock black">
+          <span class="label">Negras</span>
+          <span id="blackClock" class="time">00:00</span>
+        </div>
+      </div>
+
+      <div id="turnIndicator" class="turn-indicator"></div>
+
+      <div id="messages" class="messages"></div>
+    </div>
+
+    <div class="board-container">
+      <div id="board" class="board"></div>
+    </div>
+  </div>
+
+  <!-- Socket.io -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
