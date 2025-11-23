@@ -1,13 +1,20 @@
 {
   "name": "chess-app",
   "version": "1.0.0",
-  "description": "Ajedrez web en tiempo real con Node, Express y Socket.io",
+  "description": "Ajedrez web en tiempo real con Node, Express, Socket.io y pruebas unitarias",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "jest --coverage"
   },
   "dependencies": {
     "express": "^4.19.0",
     "socket.io": "^4.8.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  },
+  "jest": {
+    "testEnvironment": "node"
   }
 }
